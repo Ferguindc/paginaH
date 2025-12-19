@@ -465,7 +465,7 @@ function createEpisodeCard(video) {
       <h3 class="video-title">${video.title}</h3>
       <p class="video-channel">${video.channel || 'Hentai Ocean'}</p>
       <div class="video-meta">
-        <span>${formatViews(video.views)} vistas</span>
+        <span>${formatNumber(video.views)} vistas</span>
         <span>•</span>
         <span>${formatDate(video.publishedAt)}</span>
       </div>
@@ -578,9 +578,12 @@ function createSeriesCard(series) {
   const isNew = isRecentVideo(series.latestDate);
   const newBadge = isNew ? '<span class="new-badge">NUEVO</span>' : '';
   
+  // Usar cover vertical en lugar de thumbnail horizontal
+  const coverUrl = series.cover || `https://hentaiocean.com/assets/optcover/${series.slug}.jpg`;
+  
   card.innerHTML = `
     <div class="video-thumbnail">
-      <img src="${series.thumbnail}" alt="${series.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/480x270/333/fff?text=${encodeURIComponent(series.name)}'">
+      <img src="${coverUrl}" alt="${series.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x300/1a1a1a/666?text=No+Image'">
       <span class="video-duration">${series.episodes.length} EP</span>
       ${newBadge}
       <div class="series-overlay">
@@ -590,18 +593,11 @@ function createSeriesCard(series) {
       </div>
     </div>
     <div class="video-details">
-      <div class="channel-avatar">H</div>
-      <div class="video-metadata">
-        <h3 class="video-title">${series.name}</h3>
-        <p class="video-channel">Hentai Ocean</p>
-        <div class="video-stats">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="opacity: 0.7;">
-            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
-          </svg>
-          <span>${formattedViews}</span>
-          <span style="opacity: 0.5;"> • </span>
-          <span>${formattedDate}</span>
-        </div>
+      <h3 class="video-title">${series.name}</h3>
+      <div class="video-meta">
+        <span>${series.episodes.length} episodio${series.episodes.length !== 1 ? 's' : ''}</span>
+        <span>•</span>
+        <span>${formattedDate}</span>
       </div>
     </div>
   `;
